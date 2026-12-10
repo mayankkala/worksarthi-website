@@ -1,5 +1,6 @@
 /* Work Sarthi job board — original script. The web-app URL now lives in assets/js/config.js */
-var SCRIPT_URL = (window.WS_CONFIG && window.WS_CONFIG.SCRIPT_URL) || "https://script.google.com/macros/s/AKfycbxHOfD0sntGPtkZE530IJSUs8qXalUwoH2tVnTcboTgpboSYM0NyWUk2zdSR9HsdEfFBw/exec";
+var SCRIPT_URL = (window.WS_CONFIG && window.WS_CONFIG.SCRIPT_URL) || "";
+function teamToken(){ return (window.wsTeamToken && window.wsTeamToken()) || ""; }
 
 var allJobs = [];
 var shownJobs = [];
@@ -291,7 +292,7 @@ function runDiagnostics(){
   if(!out) return;
   out.innerHTML='<div class="diag-verdict">Reading the sheets...</div>';
 
-  var url=SCRIPT_URL+(SCRIPT_URL.indexOf("?")===-1?"?":"&")+"action=debug";
+  var url=SCRIPT_URL+(SCRIPT_URL.indexOf("?")===-1?"?":"&")+"action=debug&token="+encodeURIComponent(teamToken());
 
   fetch(url,{cache:"no-store"})
     .then(function(r){return r.json();})
@@ -317,9 +318,13 @@ function runDiagnostics(){
 function fetchJobs(){
   document.getElementById("jobGallery").innerHTML='<p class="no-jobs">Loading jobs...</p>';
 
-  fetch(SCRIPT_URL,{cache:"no-store"})
+  fetch(SCRIPT_URL+(SCRIPT_URL.indexOf("?")===-1?"?":"&")+"action=teamJobs&token="+encodeURIComponent(teamToken()),{cache:"no-store"})
     .then(function(r){return r.json();})
     .then(function(data){
+      if(data&&data.error==="auth"){
+        if(window.wsTeamLogout) window.wsTeamLogout("Your session has ended. Please log in again.");
+        return;
+      }
       if(data&&data.error) throw new Error(data.error);
       if(!Array.isArray(data)) throw new Error("Unexpected response format");
 
@@ -696,4 +701,4 @@ document.addEventListener("change",function(e){
     applyFilters();
 });
 
-fetchJobs();
+// fetchJobs() is started by team.js after a successful login.

@@ -12,11 +12,11 @@ window.WS_CONFIG = {
   EMAIL:     "worksarthisurat@gmail.com",
 
   // Shown on the site, e.g. "+91 98765 43210"
-  PHONE:     "",
+  PHONE:     "+91 92741 90513",
   // Same number for tap-to-call, no spaces, with country code, e.g. "+919876543210"
-  PHONE_TEL: "",
+  PHONE_TEL: "+919274190513",
   // WhatsApp number: digits only, with country code, no "+", e.g. "919876543210"
-  WHATSAPP:  "",
+  WHATSAPP:  "919586634885",
 
   ADDRESS:   "Surat, Gujarat, India",
   // Paste a Google Maps link to your office (optional)

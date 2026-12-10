@@ -132,3 +132,33 @@
       });
   });
 })();
+
+/* ── v2: press slider + FAQ (About page) ───────── */
+(function () {
+  "use strict";
+  var track = document.getElementById("wsSlider");
+  if (track) {
+    var dots = document.querySelectorAll(".ws-dot");
+    var n = track.children.length, idx = 0, timer = null;
+    function go(i) {
+      idx = (i + n) % n;
+      track.scrollTo({ left: track.clientWidth * idx, behavior: "smooth" });
+    }
+    function sync() {
+      var i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+      idx = Math.max(0, Math.min(n - 1, i));
+      for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("active", d === idx);
+    }
+    track.addEventListener("scroll", function () { window.clearTimeout(timer); timer = window.setTimeout(sync, 80); });
+    document.getElementById("wsPrev").addEventListener("click", function () { go(idx - 1); });
+    document.getElementById("wsNext").addEventListener("click", function () { go(idx + 1); });
+    for (var k = 0; k < dots.length; k++) (function (j) { dots[j].addEventListener("click", function () { go(j); }); })(k);
+  }
+  var qs = document.querySelectorAll(".ws-faq-q");
+  for (var q = 0; q < qs.length; q++) {
+    qs[q].addEventListener("click", function () {
+      var item = this.parentNode, open = item.classList.toggle("open");
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+})();
