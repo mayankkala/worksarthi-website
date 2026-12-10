@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Jobs in Surat & Gujarat — Work Sarthi Job Board</title>
+<meta name="description" content="Browse current job openings in Surat and Gujarat on the Work Sarthi job board.">
+<meta name="theme-color" content="#faf8f4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Work Sarthi">
+<meta property="og:title" content="Open Jobs in Surat & Gujarat — Work Sarthi Job Board">
+<meta property="og:description" content="Browse current job openings in Surat and Gujarat on the Work Sarthi job board.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f4a3a'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="jobboard.css">
+</head>
+<body>
+<header class="ws-header">
+  <div class="ws-wrap ws-header-in">
+    <a class="ws-logo" href="./" aria-label="Work Sarthi — home">
+      <span class="ws-logo-mark">W</span><span class="ws-logo-text">Work Sarthi</span>
+    </a>
+    <button class="ws-burger" id="wsBurger" aria-label="Open menu" aria-expanded="false" aria-controls="wsNav"><span></span><span></span><span></span></button>
+    <nav class="ws-nav" id="wsNav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="jobs" aria-current="page">Job Board</a>
+      <a href="about">About</a>
+      <a href="contact">Contact</a>
+      <a class="ws-nav-cta" href="contact?type=employer">Hire Talent</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="ws-jobs-intro">
+    <div class="ws-wrap">
+      <h1>Job Board</h1>
+      <p>Current openings in Surat and across Gujarat. Filter by city, category or company.</p>
+    </div>
+  </section>
+  <div class="jobs-main">
+<div id="jobBoardContainer">
+  <div class="controls">
+    <div class="city-toggle">
+      <select id="cityFilter"><option value="">All Cities</option></select>
+    </div>
+
+    <div class="exp-toggle">
+      <button class="exp-btn active" data-mode="all">All Jobs</button>
+      <button class="exp-btn" data-mode="fresher">Fresher Jobs</button>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="searchBox" placeholder="Search by company, role, skill, address">
+      <select id="categoryFilter"><option value="">All Categories</option></select>
+      <select id="companyFilter"><option value="">All Companies</option></select>
+      <select id="genderFilter">
+        <option value="">All Genders</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="view-bar">
+    <span class="count-note" id="countNote"></span>
+    <span>Cards per row</span>
+    <button class="view-btn active" data-cols="2">2</button>
+    <button class="view-btn" data-cols="1">1</button>
+  </div>
+
+  <div id="backendWarn"></div>
+
+  <div class="job-gallery" id="jobGallery"></div>
+</div>
+  </div>
+</main>
+<footer class="ws-footer">
+  <div class="ws-wrap">
+    <div class="ws-footer-grid">
+      <div>
+        <a class="ws-logo" href="./"><span class="ws-logo-mark">W</span><span class="ws-logo-text">Work Sarthi</span></a>
+        <p>Recruitment consultancy in Surat, Gujarat — connecting good employers with the right people.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="jobs">Job Board</a></li>
+          <li><a href="about">About</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li data-ws-wrap><a data-ws="email" href="#"></a></li>
+          <li data-ws-wrap><a data-ws="phone" href="#"></a></li>
+          <li data-ws-wrap><a data-ws="whatsapp" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+          <li data-ws-wrap><span data-ws="address"></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ws-footer-bottom">
+      <span>&copy; <span id="wsYear">2026</span> Work Sarthi. All rights reserved.</span>
+      <span>Surat &middot; Gujarat</span>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="jobboard.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
