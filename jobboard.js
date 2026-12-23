@@ -236,6 +236,8 @@ function normalizeJob(raw){
     status:               pick(bag,["status","Vacancy Status","vacancyStatus"]),
     jdLink:               pick(bag,["jdLink","JD Link","jdPdfUrl","jdUrl"]),
     jdType:               pick(bag,["jdType","JD Type","jdtype"]),
+    jdViewLink:           pick(bag,["jdViewLink"]),
+    companyJdLink:        pick(bag,["companyJdLink","Company JD"]),
 
     // ── Columns AB – AJ ──
     teamSize:             pick(bag,["teamSize","Team Size","team"]),
@@ -584,6 +586,65 @@ function toggleExpand(btn){
   }
 }
 
+// ── JD preview window ────────────────────────────────
+// Turns a Google Drive / Docs link into a preview link and a download link.
+function jdUrls(url){
+  var doc=url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([\w-]{20,})/);
+  if(doc){
+    var base="https://docs.google.com/"+doc[1]+"/d/"+doc[2];
+    return {view:base+"/preview",
+            download:base+(doc[1]==="presentation"?"/export/pdf":"/export?format=pdf")};
+  }
+  var file=url.match(/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/);
+  if(file){
+    return {view:"https://drive.google.com/file/d/"+file[1]+"/preview",
+            download:"https://drive.google.com/uc?export=download&id="+file[1]};
+  }
+  return {view:"",download:url};   // other websites usually block previews
+}
+
+function jdButton(label,link,j){
+  var url=txt(link).trim();
+  if(!/^https?:\/\//i.test(url))
+    return '<button class="card-btn dl off" type="button">No '+esc(label)+"</button>";
+  var name=[label,txt(j.jobTitle),txt(j.company)].filter(Boolean).join(" · ");
+  return '<button class="card-btn dl" type="button" data-jd="'+esc(url)+'" data-title="'+esc(name)+'">'+esc(label)+"</button>";
+}
+
+function openJd(url,title){
+  closeJd();
+  var u=jdUrls(url);
+  var box=document.createElement("div");
+  box.className="jd-overlay";
+  box.id="jdOverlay";
+  box.innerHTML=
+    '<div class="jd-window" role="dialog" aria-modal="true" aria-label="JD preview">'+
+      '<div class="jd-head">'+
+        '<span class="jd-title">'+esc(title)+"</span>"+
+        '<a class="jd-act primary" href="'+esc(u.download)+'" target="_blank" rel="noopener">'+(u.view?"Download":"Open link")+"</a>"+
+        '<a class="jd-act" href="'+esc(url)+'" target="_blank" rel="noopener">New tab</a>'+
+        '<button class="jd-act" type="button" data-jd-close>Close ✕</button>'+
+      "</div>"+
+      (u.view
+        ? '<iframe class="jd-frame" src="'+esc(u.view)+'" title="'+esc(title)+'"></iframe>'
+        : '<p class="jd-none">This link cannot be previewed here. Use “Open link”.</p>')+
+    "</div>";
+  document.body.appendChild(box);
+  document.body.style.overflow="hidden";
+  box.querySelector("[data-jd-close]").focus();
+}
+
+function closeJd(){
+  var box=document.getElementById("jdOverlay");
+  if(box){ box.remove(); document.body.style.overflow=""; }
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-jd]");
+  if(b){ openJd(b.getAttribute("data-jd"),b.getAttribute("data-title")); return; }
+  if(e.target.id==="jdOverlay"||e.target.closest("[data-jd-close]")) closeJd();
+});
+
 // ── Render ───────────────────────────────────────────
 function render(jobs){
   var g=document.getElementById("jobGallery");
@@ -599,8 +660,6 @@ function render(jobs){
   }
 
   jobs.forEach(function(j,idx){
-
-    var jdReady=has(j.jdLink);
 
     var card=document.createElement("div");
     card.className="job-card";
@@ -650,9 +709,8 @@ function render(jobs){
         section("Remarks",j.remarks)+
 
         '<div class="card-btns">'+
-          (jdReady
-            ? '<a class="card-btn dl" href="'+esc(j.jdLink)+'" target="_blank" rel="noopener">Download JD</a>'
-            : '<button class="card-btn dl off">No JD File</button>')+
+          jdButton("Work Sarthi JD",j.jdViewLink||j.jdLink,j)+
+          jdButton("Company JD",j.companyJdLink,j)+
           '<button class="card-btn" onclick="togglePanel(this,\'det\')">Details</button>'+
           '<button class="card-btn" onclick="togglePanel(this,\'log\')">Logs</button>'+
         "</div>"+
@@ -668,6 +726,7 @@ function render(jobs){
 // ── Events ───────────────────────────────────────────
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){
+    if(document.getElementById("jdOverlay")){ closeJd(); return; }
     var open=document.querySelectorAll(".card-panel.open");
     for(var i=0;i<open.length;i++) open[i].classList.remove("open");
   }
