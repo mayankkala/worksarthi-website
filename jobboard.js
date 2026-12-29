@@ -132,6 +132,11 @@ function localTag(v){
   return '<span class="tag tag-any">Local: '+esc(txt(v))+"</span>";
 }
 
+function benefitsTag(v){
+  if(!has(v)) return "";
+  return '<span class="tag tag-benefits">Benefits: '+esc(txt(v))+"</span>";
+}
+
 // ── Top-right badges ─────────────────────────────────
 function statusBadge(s){
   if(!has(s)) return "";
@@ -470,7 +475,7 @@ function copyAllDetails(btn){
   var parts=[];
   if(has(j.jobTitle))          parts.push("Job: "+txt(j.jobTitle));
   if(has(j.company))           parts.push("Company: "+txt(j.company));
-  if(has(j.companyBenefits))   parts.push("Company Benefits: "+txt(j.companyBenefits));
+  if(has(j.companyBenefits))   parts.push("Benefits: "+txt(j.companyBenefits));
   if(has(j.onlyLocal))         parts.push("Only Local Candidates: "+txt(j.onlyLocal));
   if(has(j.interviewAddress))  parts.push("Interview Address: "+txt(j.interviewAddress));
   if(has(j.interviewLocation)) parts.push("Interview Location: "+txt(j.interviewLocation));
@@ -680,6 +685,7 @@ function render(jobs){
         simpleTag(j.salary,"tag-salary")+
         simpleTag(j.experience,"tag-exp")+
         genderTag(j.gender)+
+        benefitsTag(j.companyBenefits)+
         localTag(j.onlyLocal)+
         vacancyTag(j.vacancies)+
         teamTag(j.teamSize)+
@@ -691,7 +697,6 @@ function render(jobs){
       '<div class="detail-block">'+
         line("Company",j.company)+
         line("Industry",j.industry)+
-        line("Company Benefits",j.companyBenefits)+
         line("Work Location",j.location)+
         line("Working Shift",j.timing)+
         line("Address",j.address)+

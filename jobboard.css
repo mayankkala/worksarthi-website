@@ -64,6 +64,7 @@ body.one-col .job-gallery{grid-template-columns:minmax(0,1fr);max-width:820px}
 .tag-vacancy{background:#fefcbf;color:#744210}
 .tag-team{background:#feebc8;color:#7b341e}
 .tag-bond{background:#fed7d7;color:#822727}
+.tag-benefits{background:#e9d8fd;color:#44337a}
 .tag-age{background:#e6fffa;color:#234e52}
 .tag-jd{background:#fce7f3;color:#831843}
 .tag-male{background:#bee3f8;color:#1a365d}
