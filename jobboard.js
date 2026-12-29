@@ -243,6 +243,7 @@ function normalizeJob(raw){
     teamSize:             pick(bag,["teamSize","Team Size","team"]),
     ageRange:             pick(bag,["ageRange","Age Range","Preferable Age Range","age"]),
     bond:                 pick(bag,["bond","Bond","Bond Period","bondPeriod"]),
+    companyBenefits:      pick(bag,["companyBenefits","Company Benefits","benefits"]),
     onlyLocal:            pick(bag,["onlyLocal","Only Local Candidates","localOnly"]),
     teamLeader:           pick(bag,["teamLeader","Team Leader","TL","tlName"]),
     interviewAddress:     pick(bag,["interviewAddress","Interview Address"]),
@@ -469,6 +470,7 @@ function copyAllDetails(btn){
   var parts=[];
   if(has(j.jobTitle))          parts.push("Job: "+txt(j.jobTitle));
   if(has(j.company))           parts.push("Company: "+txt(j.company));
+  if(has(j.companyBenefits))   parts.push("Company Benefits: "+txt(j.companyBenefits));
   if(has(j.onlyLocal))         parts.push("Only Local Candidates: "+txt(j.onlyLocal));
   if(has(j.interviewAddress))  parts.push("Interview Address: "+txt(j.interviewAddress));
   if(has(j.interviewLocation)) parts.push("Interview Location: "+txt(j.interviewLocation));
@@ -515,9 +517,9 @@ function detailsPanel(j,idx){
 
   var body="";
   body+='<div class="panel-sub">Interview</div>'+
-    (interview||'<div class="panel-empty">No interview address or location added (columns AF / AG).</div>');
+    (interview||'<div class="panel-empty">No interview address or location added in the sheet.</div>');
   body+='<div class="panel-sub">Contact</div>'+
-    (contact||'<div class="panel-empty">No SPOC added for this job (columns AH / AI), and none found in the SPOC sheet.</div>');
+    (contact||'<div class="panel-empty">No SPOC added for this job in the sheet, and none found in the SPOC sheet.</div>');
 
   var copyAll=(interview||contact)
     ? '<button class="copy-btn all" data-job="'+idx+'" onclick="copyAllDetails(this)">Copy All</button>'
@@ -689,6 +691,7 @@ function render(jobs){
       '<div class="detail-block">'+
         line("Company",j.company)+
         line("Industry",j.industry)+
+        line("Company Benefits",j.companyBenefits)+
         line("Work Location",j.location)+
         line("Working Shift",j.timing)+
         line("Address",j.address)+
