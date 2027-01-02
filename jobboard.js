@@ -705,6 +705,8 @@ function render(jobs){
         line("Onboarding Date",fmtDate(j.date))+
       "</div>"+
 
+      (window.shareJdButton?window.shareJdButton(j,idx):"")+
+
       '<button class="expand-btn" onclick="toggleExpand(this)">'+EXPAND_LABEL+"</button>"+
 
       '<div class="card-expand">'+

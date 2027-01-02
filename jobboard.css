@@ -156,3 +156,15 @@ body.one-col .job-gallery{grid-template-columns:minmax(0,1fr);max-width:820px}
 .jd-act.primary{background:#276749;border-color:#276749;color:#fff}
 .jd-frame{flex:1;width:100%;border:0;background:#f5f7fa}
 .jd-none{padding:30px;text-align:center;color:#718096;font-size:14px}
+
+/* Share JD */
+.share-jd{display:block;width:100%;margin:10px 0 2px;padding:10px;font-size:13px;font-weight:700;border:0;border-radius:8px;background:#128c4a;color:#fff;cursor:pointer;font-family:inherit}
+.share-jd:hover{background:#0f743d}
+.share-box{height:auto;max-height:90vh;width:min(460px,100%)}
+.share-body{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;color:#1a2e3b}
+.share-body textarea,.share-body input{width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #cbd5e0;border-radius:8px;font:inherit}
+.share-body textarea{min-height:170px;resize:vertical}
+.share-body .share-jd{margin:0}
+.share-body .share-jd[disabled]{background:#a0aec0;cursor:wait}
+.share-body .jd-act{text-align:center}
+.share-note{margin:0;font-size:12px;color:#718096}
