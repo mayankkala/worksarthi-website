@@ -17,7 +17,7 @@
     if (val(j.jobTitle)) lines.push("Role: " + val(j.jobTitle));
     if (val(j.city || j.location)) lines.push("Location: " + val(j.city || j.location));
     if (val(j.salary)) lines.push("Salary: " + val(j.salary));
-    lines.push("", "Please check the JD and reply if interested.", "- Team Work Sarthi");
+    lines.push("", "Please check the JD.");
     return lines.join("\n");
   }
 
